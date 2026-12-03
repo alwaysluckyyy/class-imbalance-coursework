@@ -1,0 +1,47 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{coursework-format}[2026/11/28 Formatting for the Timiryazev coursework]
+
+% Typography and page geometry from the XeLaTeX timcw class.
+\RequirePackage[a4paper,left=30mm,right=10mm,top=20mm,bottom=25mm]{geometry}
+\RequirePackage{fontspec,polyglossia}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{PTF55F.ttf}[
+  Path=assets/pt-serif/,
+  BoldFont=PTF75F.ttf,ItalicFont=PTF56F.ttf,BoldItalicFont=PTF76F.ttf]
+\setsansfont{PTS55F.ttf}[
+  Path=assets/pt-serif/,
+  BoldFont=PTS75F.ttf,ItalicFont=PTS56F.ttf,BoldItalicFont=PTS76F.ttf]
+\newfontfamily\cyrillicfont{PTF55F.ttf}[
+  Path=assets/pt-serif/,Script=Cyrillic,
+  BoldFont=PTF75F.ttf,ItalicFont=PTF56F.ttf,BoldItalicFont=PTF76F.ttf]
+\newfontfamily\cyrillicfontsf{PTS55F.ttf}[
+  Path=assets/pt-serif/,Script=Cyrillic,
+  BoldFont=PTS75F.ttf,ItalicFont=PTS56F.ttf,BoldItalicFont=PTS76F.ttf]
+\defaultfontfeatures{}
+\setmonofont{PTM55F.ttf}[Path=assets/pt-serif/,BoldFont=PTM75F.ttf]
+\newfontfamily\cyrillicfonttt{PTM55F.ttf}[
+  Path=assets/pt-serif/,Script=Cyrillic,BoldFont=PTM75F.ttf]
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+
+\RequirePackage{misccorr,indentfirst,setspace,titlesec,tocloft}
+\onehalfspacing
+\titleformat{\chapter}
+  {\fontsize{16pt}{16pt}\bfseries\centering}
+  {Глава~\thechapter.}{1em}{}
+\renewcommand\section{%
+  \@startsection{section}{1}{\z@}%
+    {-3.5ex \@plus -1ex \@minus -.2ex}%
+    {2.3ex \@plus .2ex}%
+    {\centering\bfseries}}
+
+\AddToHook{begindocument/end}{\renewcommand{\contentsname}{Содержание}}
+\renewcommand{\cfttoctitlefont}{\hfill\normalfont\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill\mbox{}}
+\renewcommand{\cftchappresnum}{Глава~}
+\settowidth{\cftchapnumwidth}{Глава~100.\ \ }
+% The 25 entries fit one page at the reference type size.
+\addtolength{\cftaftertoctitleskip}{\dimexpr\cftbeforechapskip-2pt\relax}
+\setlength{\cftbeforechapskip}{2pt}
+
+\endinput

@@ -1,0 +1,85 @@
+% !TeX program = xelatex
+\documentclass[14pt,a4paper]{extreport}
+\usepackage{coursework-format}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,caption,array,tabularx,longtable,booktabs}
+\usepackage{listings}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
+\usepackage[backend=biber,style=gost-numeric,sorting=none,sortcites=true,
+  doi=true,isbn=false,url=true]{biblatex}
+\addbibresource{references.bib}
+\AtBeginBibliography{\raggedright\urlstyle{same}}
+
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\counterwithout{table}{chapter}
+\counterwithout{figure}{chapter}
+\renewcommand{\labelitemi}{-}
+\DeclareCaptionLabelSeparator{gostdash}{\space-\space}
+\captionsetup{font={small,stretch=1},labelsep=gostdash,skip=7pt,hypcap=false}
+\captionsetup[table]{justification=raggedright,singlelinecheck=false,position=top}
+\captionsetup[figure]{name=Рисунок,justification=centering,position=bottom}
+\lstset{language=Python,basicstyle=\ttfamily\small,columns=fullflexible,
+  keepspaces=true,showstringspaces=false,breaklines=true,
+  aboveskip=.5em,belowskip=.3em,captionpos=t}
+\newcommand{\worktitle}{Исследование влияния дисбаланса классов и методов его устранения на качество моделей машинного обучения}
+\newcommand{\studentname}{Сабельфельд Богдан Вячеславович}
+\hypersetup{pdftitle={\worktitle},pdfauthor={\studentname},
+  pdfsubject={Курсовая работа по дисциплине «Методы машинного обучения»}}
+
+\makeatletter
+\providecommand{\toclevel@lstlisting}{2}
+\makeatother
+\newcommand{\frontsection}[1]{%
+  \chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+\newif\ifincontents
+\DeclareRobustCommand{\contentsbreak}{\ifincontents\hfil\break\else\space\fi}
+\pdfstringdefDisableCommands{\def\contentsbreak{ }}
+\newcommand{\appendixsection}[3]{%
+  \chapter*{ПРИЛОЖЕНИЕ #1\\[4pt]#2}%
+  \addcontentsline{toc}{chapter}{ПРИЛОЖЕНИЕ #1 #2}\label{#3}%
+  \setcounter{table}{0}\setcounter{figure}{0}\setcounter{lstlisting}{0}%
+  \renewcommand{\thetable}{#1.\arabic{table}}%
+  \renewcommand{\thefigure}{#1.\arabic{figure}}%
+  \renewcommand{\thelstlisting}{#1.\arabic{lstlisting}}%
+  \renewcommand{\theHtable}{app.#3.\arabic{table}}%
+  \renewcommand{\theHfigure}{app.#3.\arabic{figure}}%
+  \providecommand{\theHlstlisting}{}%
+  \renewcommand{\theHlstlisting}{app.#3.\arabic{lstlisting}}%
+}
+\AtBeginDocument{\renewcommand{\lstlistingname}{Листинг}}
+\DeclareFieldFormat{labelnumberwidth}{#1\adddot}
+\graphicspath{{assets/}}
+\begin{document}
+\pagestyle{plain}
+\hypersetup{pageanchor=false}
+\input{title}
+\hypersetup{pageanchor=true}
+\setcounter{page}{2}
+\pdfbookmark[0]{Содержание}{coursework-toc}
+% Содержание заполняется при повторной сборке. Все проходы выполняет build.ps1.
+{\incontentstrue\setstretch{1.18}\tableofcontents}
+
+\frontsection{Введение}
+\input{sections/introduction}
+
+\chapter{Теоретические основы обучения\contentsbreak при~дисбалансе~классов}
+\input{sections/theory}
+
+\chapter{Данные и проектирование эксперимента}
+\input{sections/design}
+
+\chapter{Реализация, проверка и результаты}
+\input{sections/results}
+
+\frontsection{Заключение}
+\input{sections/conclusion}
+
+\frontsection{Список использованных источников}
+\printbibliography[heading=none]
+
+\input{sections/appendices}
+\end{document}

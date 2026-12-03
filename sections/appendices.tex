@@ -1,0 +1,134 @@
+\appendixsection{А}{Фрагменты исходного кода}{app:code}
+
+В листинге~\ref{lst:fold} показано формирование реальных наблюдений с заданной долей положительного класса. Функция выбирает индексы из обучающего пула. Названия сортов внутри отрицательного класса используются для стратификации при отборе большинства.
+
+\begin{singlespace}
+\lstinputlisting[firstline=95,lastline=105,firstnumber=95,numbers=left,
+  numberstyle=\scriptsize,numbersep=7pt,xleftmargin=19pt,
+  caption={Формирование обучающей подвыборки},
+  label={lst:fold}]{experiment/study.py}
+\end{singlespace}
+
+При чтении фрагментов важно учитывать порядок аргументов. В конвейер передаются признаки и метки обучающих строк, а тестовые данные передаются только после подгонки. Метки теста нужны в функции оценки. Число задач параллельного запуска не меняет правила формирования подвыборок.
+
+Представленные фрагменты относятся к файлу \texttt{study.py} из исходников работы. Скрипт \texttt{render\_assets.py} использует готовые выходные записи для подготовки рисунков и табличных фрагментов. Автоматические проверки находятся в \texttt{test\_study.py}.
+
+\clearpage
+Листинг~\ref{lst:pipe} показывает, как классификатор объединяется с шагами масштабирования и коррекции. Оценка на тесте выполняется методом \texttt{predict\_proba}.
+
+\begin{singlespace}
+\lstinputlisting[firstline=117,lastline=126,firstnumber=117,numbers=left,
+  numberstyle=\scriptsize,numbersep=7pt,xleftmargin=19pt,
+  caption={Настройка конвейера модели},
+  label={lst:pipe}]{experiment/study.py}
+\end{singlespace}
+
+В листинге~\ref{lst:metrics} показано вычисление пороговых и ранговых метрик. Порядок \texttt{labels=(0, 1)} задаёт расположение элементов матрицы ошибок. Ранговые показатели получают исходный массив оценок \texttt{scores} независимо от бинарных решений.
+
+\begin{singlespace}
+\lstinputlisting[firstline=129,lastline=144,firstnumber=129,numbers=left,
+  numberstyle=\scriptsize,numbersep=7pt,xleftmargin=19pt,
+  caption={Расчёт показателей на отложенном тесте},
+  label={lst:metrics}]{experiment/study.py}
+\end{singlespace}
+
+\appendixsection{Б}{Подробные результаты основной задачи}{app:results}
+
+В таблицах~\ref{tab:dlr1}-\ref{tab:drf2} приведены средние значения пяти повторений для BARBUNYA. Величина $\Delta F_1$ отражает среднюю парную разность относительно базовой модели при том же уровне и значении \texttt{seed}. Метрики округлены до трёх знаков после запятой, разность~- до четырёх. Полные значения, разброс и числа побед доступны в CSV.
+
+\begin{center}
+\captionof{table}{Логистическая регрессия при долях от 0,5 до 2,5 \%}
+\label{tab:dlr1}
+\input{assets/details_lr1.tex}
+\end{center}
+
+\clearpage
+\begin{center}
+\captionof{table}{Логистическая регрессия при долях от 5 до 20 \%}
+\label{tab:dlr2}
+\input{assets/details_lr2.tex}
+\end{center}
+
+\begin{center}
+\captionof{table}{Случайный лес при долях от 0,5 до 2,5 \%}
+\label{tab:drf1}
+\input{assets/details_rf1.tex}
+\end{center}
+
+\clearpage
+\begin{center}
+\captionof{table}{Случайный лес при долях от 5 до 20 \%}
+\label{tab:drf2}
+\input{assets/details_rf2.tex}
+\end{center}
+
+Матрицы ошибок в таблице~\ref{tab:individual} получены для одного запуска на тех же 4063 тестовых объектах. Колонки $FN$ и $TP$ в каждой строке в сумме дают 397 объектов BARBUNYA. Сумма $TN$ и $FP$ равна 3666. В таблице показан первый повтор (\texttt{seed = 11}).
+
+\begin{center}
+\captionof{table}{Матрицы ошибок для BARBUNYA при $p=0{,}5\,\%$}
+\label{tab:individual}
+\input{assets/individual.tex}
+\end{center}
+
+\appendixsection{В}{Признаки, выходные файлы и\contentsbreak воспроизведение}{app:run}
+
+Таблица~\ref{tab:features} описывает признаки из ARFF. Поле \texttt{Class} является исходной меткой сорта и в признаки не включается. Наименование \texttt{AspectRation} соответствует имени в опубликованном ARFF.
+
+\begin{center}
+\captionof{table}{Состав входных признаков Dry Bean}
+\label{tab:features}
+{\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Поле & Значение\\
+\midrule
+\texttt{Area} & Число пикселей в сегменте зерна.\\
+\texttt{Perimeter} & Длина границы сегмента.\\
+\texttt{MajorAxisLength} & Длина главной оси эллипса.\\
+\texttt{MinorAxisLength} & Длина малой оси эллипса.\\
+\texttt{AspectRation} & Отношение длин главной и малой осей.\\
+\texttt{Eccentricity} & Эксцентриситет эквивалентного эллипса.\\
+\texttt{ConvexArea} & Площадь выпуклой оболочки сегмента.\\
+\texttt{EquivDiameter} & Диаметр круга равной площади.\\
+\texttt{Extent} & Отношение площади сегмента к площади ограничивающего прямоугольника.\\
+\texttt{Solidity} & Отношение площади сегмента к площади его выпуклой оболочки.\\
+\texttt{roundness} & Округлость по площади и периметру.\\
+\texttt{Compactness} & Отношение эквивалентного диаметра к длине главной оси.\\
+\texttt{ShapeFactor1} & Первый коэффициент формы.\\
+\texttt{ShapeFactor2} & Второй коэффициент формы.\\
+\texttt{ShapeFactor3} & Третий коэффициент формы.\\
+\texttt{ShapeFactor4} & Четвёртый коэффициент формы.\\
+\bottomrule
+\end{tabularx}}
+\end{center}
+
+\clearpage
+Для воспроизведения расчёта из каталога \texttt{experiment} в подготовленном Python-окружении выполняются следующие команды:
+
+\begin{lstlisting}[language={},basicstyle=\ttfamily\small]
+python -m pip install -r requirements.txt
+python study.py --jobs 1
+python -m unittest -v test_study
+python render_assets.py
+\end{lstlisting}
+
+Исходный архив находится в \texttt{data/dry-bean.zip}. Расчёт выполнен с NumPy 2.3.5, SciPy 1.16.3, scikit-learn 1.7.2, imbalanced-learn 0.14.0, joblib 1.6.0 и threadpoolctl 3.8.0. Между запусками с одним и шестью потоками задач четыре файла CSV и JSON совпали побайтово. Все 22 массива в архиве NPZ совпали поэлементно. Сборка PDF использует готовые рисунки и табличные фрагменты из каталога \texttt{assets}. При повторном расчёте метрики создаются в \texttt{results}, если путь не задан отдельно через \texttt{--out}.
+
+\begin{center}
+\captionof{table}{Файлы, формируемые при выполнении эксперимента}
+\label{tab:files}
+{\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Файл & Содержимое\\
+\midrule
+\texttt{runs.csv} & 450 записей. Строка содержит целевой сорт, уровень, \texttt{seed}, модель, метод, метрики и четыре ячейки матрицы ошибок.\\
+\texttt{summary.csv} & 90 агрегатов. Средние и выборочные стандартные отклонения, парные разности и числа положительных разностей с базой.\\
+\texttt{metadata.json} & Состав набора и разделения, версии среды, значения параметров, контрольные суммы и индексы тестовых строк.\\
+\texttt{training\_rows.json} & Исходные индексы целевой обучающей подвыборки для каждого из 45 сочетаний сорта, доли и значения \texttt{seed}.\\
+\texttt{plot\_scores.npz} & Тестовые метки и оценки для построения PR-кривых при доле 0,5 \% при \texttt{seed = 11}.\\
+\bottomrule
+\end{tabularx}}
+\end{center}
+
+Индексы отсчитываются с нуля по строкам данных после директивы \texttt{@data} в исходном ARFF. Заголовок и пустые строки в их нумерацию не входят. Файл \texttt{metadata.json} хранит порядок теста, который соответствует порядку элементов массивов меток и прогнозов.
